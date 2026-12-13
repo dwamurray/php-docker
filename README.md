@@ -112,8 +112,58 @@ docker compose down        # stop containers, keep data
 docker compose down -v     # stop containers AND delete the database volume
 ```
 
+## Run commands against specific containers
+
+All of these need to be run from CLI when you are in the root of the project directory
+
+### Run composer in the php container
+
+```
+docker compose exec php composer require vendor/package
+
+docker compose exec php composer install
+
+docker compose exec php composer update
+
+docker compose exec php php -i 'phpinfo();'
+```
+
+### Connect as the app user to database
+
+```
+docker compose exec db mariadb -u appuser -p appdb
+
+docker compose exec db mariadb -u root -p
+```
+
+### Run a single query without entering the interactive shell
+
+```
+docker compose exec db mariadb -u appuser -papppassword appdb -e "SHOW TABLES;"
+```
+
+### Import a .sql dump
+
+```
+docker compose exec -T db mariadb -u appuser -papppassword appdb < dump.sql 
+```
+
+### Export a dump
+
+In MariaDB 11+ the command is now mariadb-dump
+
+```
+docker compose exec db mysqldump -u appuser -papppassword appdb > dump.sql
+```
+
+### View logs for a specific container
+
+```
+docker compose logs db
+```
+
 ## Notes
 
-- `src/` is mounted into both Apache and PHP-FPM, so edits show up immediately.
+`src/` is mounted into both Apache and PHP-FPM, so edits show up immediately.
 - `display_errors` is on in `php/php.ini`; turn it off for production.
 - phpMyAdmin and the exposed ports are intended for local development only.
