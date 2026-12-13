@@ -165,5 +165,7 @@ docker compose logs db
 ## Notes
 
 `src/` is mounted into both Apache and PHP-FPM, so edits show up immediately.
-- `display_errors` is on in `php/php.ini`; turn it off for production.
-- phpMyAdmin and the exposed ports are intended for local development only.
+
+`display_errors` is on in `php/php.ini`; turn it off for production.
+
+phpMyAdmin and the exposed ports are intended for local development only.
